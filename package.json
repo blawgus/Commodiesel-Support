@@ -1,0 +1,44 @@
+{
+  "name": "commodiesel-support",
+  "displayName": "Commodiesel Support",
+  "description": "Commodiesel scripting language support with syntax highlighting and intelligent autocompletion.",
+  "version": "1.0.0",
+  "publisher": "blawgus",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blawgus/Commodiesel-Support"
+  },
+  "engines": {
+    "vscode": "^1.106.1"
+  },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:commodiesel",
+    "onCommand:commodiesel.refreshTypes",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "commodiesel",
+        "aliases": ["Commodiesel", "commodiesel"],
+        "extensions": [".cdsl"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "commodiesel",
+        "scopeName": "source.commodiesel",
+        "path": "./syntaxes/commodiesel.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "commodiesel",
+        "path": "./snippets/commodiesel.json"
+      }
+    ]
+  }
+}

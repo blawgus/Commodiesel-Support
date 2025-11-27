@@ -1,0 +1,177 @@
+{
+  "stop": {
+    "prefix": "stop",
+    "body": [
+      "stop()"
+    ],
+    "description": "Stops the program immediately"
+  },
+  "beep": {
+    "prefix": "beep",
+    "body": [
+      "beep(${1:hz}, ${2:duration})"
+    ],
+    "description": "Beep using the computer speaker"
+  },
+  "texture.new": {
+    "prefix": "texture.new",
+    "body": [
+      "local ${1:myTexture} = texture.new(${2:size}, ${3:pixeldata})"
+    ],
+    "description": "Create a new TextureObject"
+  },
+  "sprite.new": {
+    "prefix": "sprite.new",
+    "body": [
+      "local ${1:mySprite} = sprite.new(${2:texture}, ${3:size}, ${4:position})"
+    ],
+    "description": "Create a new SpriteObject"
+  },
+  "sound.Play": {
+    "prefix": "sound.Play",
+    "body": [
+      "sound.Play(${1:channel}, ${2:note}, ${3:volume}, ${4:duty})"
+    ],
+    "description": "Play a sound"
+  },
+  "sound.Mod": {
+    "prefix": "sound.Mod",
+    "body": [
+      "sound.Mod(${1:channel}, ${2:note}, ${3:volume}, ${4:duty})"
+    ],
+    "description": "Modify a sound"
+  },
+  "sound.SetSample": {
+    "prefix": "sound.SetSample",
+    "body": [
+      "sound.SetSample(${1:sample}, ${2:oneshot})"
+    ],
+    "description": "Set a sound sample"
+  },
+  "os.clock": {
+    "prefix": "os.clock",
+    "body": [
+      "os.clock()"
+    ],
+    "description": "Time since the computer started"
+  },
+  "os.gettime": {
+    "prefix": "os.gettime",
+    "body": [
+      "os.gettime()"
+    ],
+    "description": "Returns in-game time as tuple (seconds, minutes, hours)"
+  },
+  "os.getclock": {
+    "prefix": "os.getclock",
+    "body": [
+      "os.getclock()"
+    ],
+    "description": "Returns in-game time as HH:MM string"
+  },
+  "os.cls": {
+    "prefix": "os.cls",
+    "body": [
+      "os.cls()"
+    ],
+    "description": "Clear the text output"
+  },
+  "os.makefile": {
+    "prefix": "os.makefile",
+    "body": [
+      "os.makefile(${1:filename}, ${2:contents})"
+    ],
+    "description": "Create or overwrite a file"
+  },
+  "os.readfile": {
+    "prefix": "os.readfile",
+    "body": [
+      "os.readfile(${1:filename})"
+    ],
+    "description": "Read file contents"
+  },
+  "gpio.Power": {
+    "prefix": "gpio.Power",
+    "body": [
+      "gpio.Power(${1:port_index}, ${2:voltage}, ${3:color})"
+    ],
+    "description": "Send power through GPIO port"
+  },
+  "gpio.Connect": {
+    "prefix": "gpio.Connect",
+    "body": [
+      "gpio:Connect(${1:port_index}, function(${2:voltage}, ${3:color})\n\t$0\nend)"
+    ],
+    "description": "Connect GPIO port to a callback"
+  },
+  "control.Connect": {
+    "prefix": "control.Connect",
+    "body": [
+      "control:Connect(${1:controller_port}, function(${2:InputType}, ${3:pressed})\n\t$0\nend)"
+    ],
+    "description": "Connect controller to a callback"
+  },
+  "TextureObject.SetPixels": {
+    "prefix": "SetPixels",
+    "body": [
+      ":SetPixels(${1:pixeldata}, ${2:offset})"
+    ],
+    "description": "Set pixels of a TextureObject"
+  },
+  "TextureObject.Destroy": {
+    "prefix": "Destroy",
+    "body": [
+      ":Destroy()"
+    ],
+    "description": "Destroy a TextureObject"
+  },
+  "SpriteObject.Destroy": {
+    "prefix": "Destroy",
+    "body": [
+      ":Destroy()"
+    ],
+    "description": "Destroy a SpriteObject"
+  },
+  "SpriteObject.Clone": {
+    "prefix": "Clone",
+    "body": [
+      ":Clone()"
+    ],
+    "description": "Clone a SpriteObject"
+  },
+  "render.text": {
+    "prefix": "render.text",
+    "body": [
+      "render.text = ${1:true}"
+    ],
+    "description": "Enable/disable text layer"
+  },
+  "render.graphics": {
+    "prefix": "render.graphics",
+    "body": [
+      "render.graphics = ${1:true}"
+    ],
+    "description": "Enable/disable graphics layer"
+  },
+  "render.priority": {
+    "prefix": "render.priority",
+    "body": [
+      "render.priority = ${1:0}"
+    ],
+    "description": "Set render priority"
+  },
+  "render.textbg": {
+    "prefix": "render.textbg",
+    "body": [
+      "render.textbg = ${1:0x000000}"
+    ],
+    "description": "Set text background color"
+  },
+  "render.graphicsbg": {
+    "prefix": "render.graphicsbg",
+    "body": [
+      "render.graphicsbg = ${1:0x000000}"
+    ],
+    "description": "Set graphics background color"
+  }
+}

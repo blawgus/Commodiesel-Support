@@ -1,0 +1,75 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Commodiesel",
+  "scopeName": "source.commodiesel",
+  "patterns": [
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#logicalOperators" },
+    { "include": "#globals" },
+    { "include": "#methods" },
+    { "include": "#properties" },
+    { "include": "#numbers" },
+    { "include": "#strings" },
+    { "include": "#comments" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.commodiesel",
+          "match": "\\b(local|function|if|then|else|elseif|end|repeat|until|for|while|do|return|break)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        { "name": "constant.language.commodiesel", "match": "\\b(true|false|nil)\\b" }
+      ]
+    },
+    "logicalOperators": {
+      "patterns": [
+        { "name": "keyword.operator.logical.commodiesel", "match": "\\b(and|or|not)\\b" }
+      ]
+    },
+    "globals": {
+      "patterns": [
+        { "name": "support.function.commodiesel", "match": "\\b(stop|beep|os|gpio|control|render|texture|sprite|sound)\\b" }
+      ]
+    },
+    "methods": {
+      "patterns": [
+        { "name": "entity.name.function.method.commodiesel", "match": ":(SetPixels|Destroy|Clone|Play|Mod|SetSample|Connect|Power|makefile|readfile|cls|gettime|getclock|clock)\\b" }
+      ]
+    },
+    "properties": {
+      "patterns": [
+        { "name": "variable.other.property.commodiesel", "match": "\\.(text|graphics|priority|textbg|graphicsbg|position|scale|offset|scaletype|zindex)\\b" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.commodiesel", "match": "\\b\\d+(\\.\\d+)?\\b" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.commodiesel",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "name": "constant.character.escape.commodiesel", "match": "\\\\." }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-dash.commodiesel", "match": "--.*$" }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        { "name": "keyword.operator.commodiesel", "match": "\\+|\\-|\\*|\\/|==|~=|<=|>=|<|>|=" }
+      ]
+    }
+  }
+}
