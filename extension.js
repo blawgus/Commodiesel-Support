@@ -10,13 +10,11 @@ function activate(context) {
         const lineNum = position.line;
         typeMap = {};
 
-        // --- 1) Scan document to detect variable types ---
         const varCandidates = new Set();
         for (let i = 0; i <= lineNum; i++) {
           const raw = document.lineAt(i).text;
           const text = raw.trim();
 
-          // local x = sprite.new(...)
           let assign = text.match(/(?:local\s+)?([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\.new\s*\(/);
           if (assign) {
             const varName = assign[1];
@@ -27,7 +25,6 @@ function activate(context) {
             continue;
           }
 
-          // chained clone returns: local a = b:Clone()
           let chain = text.match(/(?:local\s+)?([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*):([A-Za-z_]\w*)\s*\(/);
           if (chain) {
             const varName = chain[1];
@@ -40,7 +37,6 @@ function activate(context) {
             continue;
           }
 
-          // collect all tokens
           const tokens = raw.match(/\b[A-Za-z_]\w*\b/g);
           if (tokens) for (const t of tokens) varCandidates.add(t);
         }
@@ -51,22 +47,18 @@ function activate(context) {
         const globalsList = new Set(['stop','beep','os','gpio','control','render','texture','sprite','sound']);
         const vars = [...varCandidates].filter(v => !luaKeywords.has(v) && !globalsList.has(v));
 
-        // --- 2) Determine context ---
         const fullLine = document.lineAt(position).text;
         const left = fullLine.substring(0, position.character);
 
-        // Word prefix for variable completion
         const wordPrefixMatch = left.match(/([A-Za-z_]\w*)$/);
         const wordPrefix = wordPrefixMatch ? wordPrefixMatch[1] : '';
 
-        // Colon/dot context detection
         const objMatch = left.match(/([A-Za-z_]\w*)([:.])$/);
         if (objMatch) {
           const target = objMatch[1];
           const sep = objMatch[2];
           const type = typeMap[target];
 
-          // --- Object method/properties ---
           if (type === 'SpriteObject' && sep === ':') {
             return [
               createMethodCompletion('Destroy', false),
@@ -87,7 +79,6 @@ function activate(context) {
             );
           }
 
-          // Global factories
           if (target === 'texture' && sep === '.') {
             return [createFactoryCompletion('texture', 'TextureObject', 'new', '${1:size}, ${2:pixeldata}', fullLine)];
           }
@@ -95,10 +86,8 @@ function activate(context) {
             return [createFactoryCompletion('sprite', 'SpriteObject', 'new', '${1:texture}, ${2:size}, ${3:position}', fullLine)];
           }
 
-          // Other globals omitted for brevity (sound, os, gpio, control)
         }
 
-        // --- 3) Global completion ---
         if (left.trim().startsWith('local') || left.trim() === '') {
           const globals = ['stop','beep','os','gpio','control','render','texture','sprite','sound'];
           const items = [];
@@ -112,7 +101,6 @@ function activate(context) {
           return items;
         }
 
-        // --- 4) Variable completion ---
         if (wordPrefix) {
           const varItems = [];
           for (const v of vars) if (v.startsWith(wordPrefix)) varItems.push(new vscode.CompletionItem(v, vscode.CompletionItemKind.Variable));
@@ -126,7 +114,6 @@ function activate(context) {
           if (varItems.length) return varItems;
         }
 
-        // --- 5) Keywords ---
         const keywords = ['if','then','else','elseif','end','repeat','until','for','while','do','function','break','return','local'];
         if (!left || /\s$/.test(left)) {
           if (wordPrefix) return keywords.filter(k => k.startsWith(wordPrefix)).map(k => new vscode.CompletionItem(k, vscode.CompletionItemKind.Keyword));
@@ -136,15 +123,14 @@ function activate(context) {
         return undefined;
       }
     },
-    ':', '.' // Trigger characters for colon/dot completion
+    ':', '.'
   );
 
   context.subscriptions.push(provider);
 
-  // ---------------- HELPERS ----------------
   function createMethodCompletion(name, includeVar = false, snippet = '') {
     const it = new vscode.CompletionItem(name, vscode.CompletionItemKind.Method);
-    // Insert only method call (without variable)
+
     if (!snippet) it.insertText = new vscode.SnippetString(`${name}($0)`);
     else it.insertText = new vscode.SnippetString(`${name}(${snippet})`);
     return it;
